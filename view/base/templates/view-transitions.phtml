@@ -17,7 +17,7 @@ $style = <<<CSS
         navigation: auto;
     }
 CSS;
-echo $secureRenderer->renderTag('style', [], $style, false);
+/* @noEscape */ echo $secureRenderer->renderTag('style', [], $style, false);
 
 /*
  * The Facebook and Instagram apps on Android ship their own Chromium based WebView, which starts the
@@ -34,7 +34,7 @@ $inAppBrowserScript = <<<JS
         document.currentScript.after(style);
     })();
 JS;
-echo $secureRenderer->renderTag('script', [], $inAppBrowserScript, false);
+/* @noEscape */ echo $secureRenderer->renderTag('script', [], $inAppBrowserScript, false);
 
 if ($viewModel->isEnabledForBfcache() === false) {
     $script = <<<JS
@@ -44,5 +44,5 @@ if ($viewModel->isEnabledForBfcache() === false) {
             }
         });
     JS;
-    echo $secureRenderer->renderTag('script', [], $script, false);
+    /* @noEscape */ echo $secureRenderer->renderTag('script', [], $script, false);
 }

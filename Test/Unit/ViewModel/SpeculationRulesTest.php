@@ -68,6 +68,7 @@ class SpeculationRulesTest extends TestCase
 
     // Test Category #2: Configuration Tests - isEnabled() method
 
+    /** @dataProvider enabledDataProvider */
     #[DataProvider('enabledDataProvider')]
     public function testIsEnabled(mixed $configValue, bool $expected): void
     {
@@ -97,6 +98,7 @@ class SpeculationRulesTest extends TestCase
 
     // Test Category #3: Eagerness Mode Tests
 
+    /** @dataProvider eagernessDataProvider */
     #[DataProvider('eagernessDataProvider')]
     public function testGetEagerness(mixed $configValue, string $expected): void
     {
