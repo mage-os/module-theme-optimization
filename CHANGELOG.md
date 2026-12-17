@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- View transitions were aborted with a JavaScript error on slower connections, because the opt-in was printed at the end of the body. The view transitions style and scripts are now in the `<head>`, on the storefront and in the Admin ([#36](https://github.com/mage-os/module-theme-optimization/issues/36)).
+
 ## [2.4.0] - 2026-10-27
 
 ### Changed
