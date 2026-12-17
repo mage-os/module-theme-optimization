@@ -1,6 +1,17 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
+        <!-- The browser needs the opt-in before it first renders the page, so it can't wait until the end of the body -->
+        <referenceBlock name="head.additional">
+            <block name="theme-optimization.view-transitions"
+                   template="MageOS_ThemeOptimization::view-transitions.phtml"
+                   ifconfig="system/view_transitions/enable"
+            >
+                <arguments>
+                    <argument name="view_model" xsi:type="object">\MageOS\ThemeOptimization\ViewModel\ViewTransitions</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
         <referenceContainer name="before.body.end">
             <block name="theme-optimization.speculation-rules"
                    template="MageOS_ThemeOptimization::speculation-rules.phtml"
@@ -15,14 +26,6 @@
                    ifconfig="system/bfcache/general/enable">
                 <arguments>
                     <argument name="bfcache_config" xsi:type="object">\MageOS\ThemeOptimization\ViewModel\BfCache</argument>
-                </arguments>
-            </block>
-            <block name="theme-optimization.view-transitions"
-                   template="MageOS_ThemeOptimization::view-transitions.phtml"
-                   ifconfig="system/view_transitions/enable"
-            >
-                <arguments>
-                    <argument name="view_model" xsi:type="object">\MageOS\ThemeOptimization\ViewModel\ViewTransitions</argument>
                 </arguments>
             </block>
         </referenceContainer>
