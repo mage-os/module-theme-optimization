@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceContainer name="before.body.end">
+        <!-- The browser needs the opt-in before it first renders the page, so it can't wait until the end of the body -->
+        <referenceBlock name="head.additional">
             <block
                 name="theme-optimization.view-transitions"
                 template="MageOS_ThemeOptimization::view-transitions.phtml"
@@ -11,6 +12,6 @@
                     <argument name="view_model" xsi:type="object">\MageOS\ThemeOptimization\ViewModel\ViewTransitions</argument>
                 </arguments>
             </block>
-        </referenceContainer>
+        </referenceBlock>
     </body>
 </page>
